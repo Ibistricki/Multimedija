@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="description" content="Prehrana i podrška tijekom liječenja raka dojke." />
+
+  <title>Prehrana i podrška</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">
+    Preskoči na sadržaj
+  </a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+
+      <p class="logo-text">
+        Prehrana · podrška
+      </p>
+
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="#faze">Faze</a></li>
+          <li><a href="#osjecaji">Osjećaji</a></li>
+          <li><a href="#recepti">Recepti</a></li>
+          <li><a href="#kviz">Kviz</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+      <div class="wrap hero-grid">
+
+        <div class="hero-copy">
+
+          <h1 class="hero-title">
+            Prehrana i podrška tijekom liječenja raka dojke
+          </h1>
+
+          <p class="hero-subtitle">
+            Male promjene i nježni koraci mogu pomoći tijekom dana.
+          </p>
+
+          <a href="#osjecaji" class="btn btn-primary">
+            Kako se danas osjećate?
+          </a>
+
+        </div>
+
+        <div class="hero-illustration">
+          <span class="hero-illustration-label">
+            Briga u svakom zalogaju
+          </span>
+        </div>
+
+    </section>
+
+    <!-- FAZE -->
+
+    <section id="faze" class="section phases">
+
+      <div class="wrap">
+
+        <h2 class="section-title">
+          Odaberite fazu
+        </h2>
+
+        <p class="section-lead">
+          Svaka faza nosi drugačije potrebe.
+        </p>
+
+        <div class="phase-cards">
+
+          <article class="phase-card" data-phase="prevention" tabindex="0">
+            <div class="phase-icon">◇</div>
+
+            <h3 class="phase-card-title">
+              Prevencija
+            </h3>
+
+            <p class="phase-card-text">
+              Fokus na ravnoteži i zdravim navikama.
+            </p>
+          </article>
+
+          <article class="phase-card" data-phase="during" tabindex="0">
+            <div class="phase-icon">◈</div>
+
+            <h3 class="phase-card-title">
+              Tijekom liječenja
+            </h3>
+
+            <p class="phase-card-text">
+              Blagi obroci i manje porcije.
+            </p>
+          </article>
+
+          <article class="phase-card" data-phase="recovery" tabindex="0">
+            <div class="phase-icon">○</div>
+
+            <h3 class="phase-card-title">
+              Oporavak
+            </h3>
+
+            <p class="phase-card-text">
+              Postupan povratak energije i apetita.
+            </p>
+          </article>
+
+        </div>
+
+        <div id="phase-expand" class="phase-expand" hidden>
+
+          <h3 id="phase-expand-title" class="phase-expand-title"></h3>
+
+          <ul id="phase-expand-list" class="phase-expand-list"></ul>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- OSJEĆAJI -->
+
+    <section id="osjecaji" class="section feelings-section">
+
+      <div class="wrap">
+
+        <h2 class="section-title">
+          Kako se danas osjećate?
+        </h2>
+
+        <p class="section-lead">
+          Odaberite osjećaj za nježne prijedloge prehrane.
+        </p>
+
+        <div class="feeling-buttons">
+
+          <button type="button" class="feeling-btn" data-feeling="nausea">
+            Mučno mi je
+          </button>
+
+          <button type="button" class="feeling-btn" data-feeling="no-appetite">
+            Nemam apetita
+          </button>
+
+          <button type="button" class="feeling-btn" data-feeling="tired">
+            Umorna/an sam
+          </button>
+
+          <button type="button" class="feeling-btn" data-feeling="sensitive-stomach">
+            Osjetljiv želudac
+          </button>
+
+          <button type="button" class="feeling-btn" data-feeling="ok">
+            Mogu normalno jesti
+          </button>
+
+        </div>
+
+        <!-- PANEL -->
+
+        <div id="recommendation-panel" class="recommendation-panel" hidden>
+
+          <h3 id="panel-title" class="panel-title">
+            Prijedlozi za danas
+          </h3>
+
+          <p id="panel-support" class="panel-support"></p>
+
+          <button id="speak-btn" class="btn btn-soft" type="button">
+            🔊 Poslušaj
+          </button>
+
+          <p id="panel-loading" class="panel-loading" hidden>
+            Učitavanje...
+          </p>
+
+          <p id="panel-error" class="panel-error" hidden></p>
+
+          <div class="panel-grid">
+
+            <div class="panel-card panel-card--sage">
+
+              <h4 class="panel-card-title">
+                Preporučeno
+              </h4>
+
+              <ul id="panel-foods-ok" class="panel-list"></ul>
+
+            </div>
+
+            <div class="panel-card panel-card--peach">
+
+              <h4 class="panel-card-title">
+                Izbjegavati
+              </h4>
+
+              <ul id="panel-foods-avoid" class="panel-list"></ul>
+
+            </div>
+
+          </div>
+
+          <h4 class="panel-recipes-heading">
+            Recepti
+          </h4>
+
+          <div id="panel-recipes" class="recipe-cards"></div>
+
+          <p id="panel-hydration" class="panel-hydration"></p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- RECEPTI -->
+
+    <section id="recepti" class="section recipes">
+
+      <div class="wrap">
+
+        <h2 class="section-title">
+          Recepti za nježne dane
+        </h2>
+
+        <p class="section-lead">
+          Recepti će se prikazati nakon odabira osjećaja.
+        </p>
+
+        <p id="recipe-hint" class="recipe-hint">
+          Odaberite osjećaj iznad.
+        </p>
+
+        <div id="recipe-cards" class="recipe-cards"></div>
+
+      </div>
+
+    </section>
+
+    <!-- KVIZ -->
+
+    <section id="kviz" class="section">
+
+      <div class="wrap">
+
+        <h2 class="section-title">
+          Kratki pregled navika
+        </h2>
+
+        <p class="section-lead">
+          Nježan pregled prehrane i hidracije.
+        </p>
+
+        <div id="quiz-root" class="quiz-root"></div>
+
+      </div>
+
+    </section>
+
+    <!-- TRACKER -->
+
+    <section id="tracker" class="section">
+
+      <div class="wrap">
+
+        <h2 class="section-title">
+          Moje navike ovaj tjedan
+        </h2>
+
+        <p class="section-lead">
+          Označite male korake koji su vam uspjeli.
+        </p>
+
+        <div id="tracker-root" class="tracker-root"></div>
+
+        <button id="tracker-feedback-btn" class="btn btn-soft" type="button">
+          Pogledaj moj tjedan
+        </button>
+
+        <p id="tracker-feedback" class="tracker-feedback" hidden></p>
+
+      </div>
+
+    </section>
+
+    <!-- VIDEO -->
+
+    <section class="section">
+
+      <div class="wrap">
+
+        <h2 class="section-title">
+          Savjeti o prehrani
+        </h2>
+
+        <p class="section-lead">
+          Kratak video sa smjernicama.
+        </p>
+
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/OImlGPlywQs" title="Savjeti o prehrani" loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <div class="wrap footer-inner">
+
+      <p class="footer-message">
+        Niste sami. Mali koraci su i dalje koraci.
+      </p>
+
+      <p class="footer-org">
+        <strong>Udruga NADA</strong><br />
+        Zagreb · info@nada.hr
+      </p>
+
+    </div>
+
+  </footer>
+
+  <script src="script.js" defer></script>
+
+</body>
+
+</html>
