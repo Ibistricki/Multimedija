@@ -1,87 +1,95 @@
 /* --------------------------------------------------------------------------
-   Breast cancer support — nutrition section
-   Calming, accessible, vanilla CSS (refined visual polish)
+   Prehrana i podrška — Udruga NADA
+   Vanilla CSS, responzivan, pristupacivan
 
    TOC
-   1. Tokens & reset
-   2. Base / page background
-   3. A11y utilities & skip link
+   1. CSS varijable i reset
+   2. Pozadina i tijelo stranice
+   3. Pristupacivost (skip link, sr-only)
    4. Layout (.wrap)
-   5. Header & navigation
-   6. Hero
-   7. Buttons
-   8. Sections (titles, phases)
-   9. Phase cards
-   10. Feeling buttons
-   11. Recommendation panel
-   12. Recipes
-   13. Footer
-   14. Progressive enhancement & motion
+   5. Header i navigacija
+   6. Hero sekcija
+   7. Gumbi
+   8. Sekcije (naslovi, faze)
+   9. Kartice faza
+   10. Gumbi osjecaja
+   11. Panel preporuka
+   12. Recepti
+   13. Kviz
+   14. Tracker
+   15. Video
+   16. Footer
+   17. Responzivnost i motion
    -------------------------------------------------------------------------- */
 
+
+/* ==========================================================================
+   1. CSS VARIJABLE I RESET
+   ovdje su sve boje, sjene, radijusi i font — mjenjam ih na jednom mijestu
+   ========================================================================== */
+
 :root {
-  --blush: #f4e4e8;
-  --blush-deep: #e8ccd4;
-  --beige: #f5efe6;
-  --beige-warm: #ebe3d7;
-  --peach: #f0d9c8;
-  --peach-muted: #e8c9b5;
-  --peach-whisper: #f7ebe3;
-  --sage: #d4e0d4;
-  --sage-deep: #b8c9b8;
-  --sage-mist: #e8efe8;
-  --cream: #faf8f5;
-  --ink: #2c2a28;
-  --ink-soft: #4a4642;
-  --white: #ffffff;
-  --white-72: rgba(255, 255, 255, 0.72);
-  --shadow-soft: 0 10px 40px rgba(44, 42, 40, 0.05);
-  --shadow-soft-lg: 0 18px 50px rgba(44, 42, 40, 0.07);
-  --shadow-hover: 0 22px 55px rgba(44, 42, 40, 0.09);
+  /* boje */
+  --blush:          #f4e4e8;
+  --blush-deep:     #e8ccd4;
+  --beige:          #f5efe6;
+  --beige-warm:     #ebe3d7;
+  --peach:          #f0d9c8;
+  --peach-muted:    #e8c9b5;
+  --peach-whisper:  #f7ebe3;
+  --sage:           #d4e0d4;
+  --sage-deep:      #b8c9b8;
+  --sage-mist:      #e8efe8;
+  --cream:          #faf8f5;
+  --ink:            #2c2a28;
+  --ink-soft:       #4a4642;
+  --white:          #ffffff;
+  --white-72:       rgba(255, 255, 255, 0.72);
+
+  /* sjene */
+  --shadow-soft:       0 10px 40px rgba(44, 42, 40, 0.05);
+  --shadow-soft-lg:    0 18px 50px rgba(44, 42, 40, 0.07);
+  --shadow-hover:      0 22px 55px rgba(44, 42, 40, 0.09);
   --shadow-inset-soft: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+
+  /* radijusi kutova */
   --radius-lg: 22px;
   --radius-md: 16px;
   --radius-sm: 11px;
-  --font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --focus-ring: 0 0 0 3px var(--cream), 0 0 0 5px var(--sage-deep);
+
+  /* font i animacija */
+  --font:         "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --focus-ring:   0 0 0 3px var(--cream), 0 0 0 5px var(--sage-deep);
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* box-sizing na sve elemente da padding ne siri elemente */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+
+/* ==========================================================================
+   2. POZADINA I TIJELO STRANICE
+   viseslojni gradijent daje toplu, organicku pozadinu
+   body::before dodaje fini noise teksturu preko svega
+   ========================================================================== */
+
 html {
   scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .recommendation-panel--enter {
-    animation: none !important;
-  }
 }
 
 body {
   margin: 0;
   font-family: var(--font);
+  /* clamp: minimalna velicina, fluid velicina, maksimalna velicina */
   font-size: clamp(1.03rem, 0.96rem + 0.28vw, 1.125rem);
   line-height: 1.68;
   color: var(--ink);
   background-color: var(--cream);
+  /* viseslojni radijalni i linearni gradijenti za toplu pozadinu */
   background-image:
     radial-gradient(120% 80% at 0% -10%, rgba(232, 204, 212, 0.35) 0%, transparent 55%),
     radial-gradient(90% 70% at 100% 0%, rgba(212, 224, 212, 0.28) 0%, transparent 50%),
@@ -91,6 +99,7 @@ body {
   min-height: 100vh;
 }
 
+/* SVG noise tekstura kao pseudo element — daje organicnost pozadini */
 body::before {
   content: "";
   position: fixed;
@@ -101,12 +110,20 @@ body::before {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
 }
 
+/* header, main i footer moraju biti iznad noise pseudo elementa */
 .site-header,
 main,
 .site-footer {
   position: relative;
   z-index: 1;
 }
+
+
+/* ==========================================================================
+   3. PRISTUPACIVOST
+   sr-only sakriva element vizualno ali ga ekranski citaci i dalje citaju
+   skip-link je skriven dok ne dobije fokus tipkovnicom
+   ========================================================================== */
 
 .sr-only {
   position: absolute;
@@ -120,6 +137,7 @@ main,
   border: 0;
 }
 
+/* skip link je nevidljiv dok korisnik ne pritisne Tab */
 .skip-link {
   position: absolute;
   top: -100px;
@@ -134,10 +152,18 @@ main,
 }
 
 .skip-link:focus {
+  /* env(safe-area-inset-top) je za notch na iPhoneu */
   top: max(1rem, env(safe-area-inset-top));
   outline: none;
   box-shadow: var(--focus-ring);
 }
+
+
+/* ==========================================================================
+   4. LAYOUT
+   .wrap je centralni container s maksimalnom sirinom 1120px
+   env(safe-area-inset) je za iPhone notch i home indicator
+   ========================================================================== */
 
 .wrap {
   width: 100%;
@@ -154,10 +180,55 @@ main,
   }
 }
 
-/* Header */
+/* svaka sekcija ima gornji i donji padding */
+.section {
+  padding: 4rem 0;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 4.5rem 0;
+  }
+}
+
+/* naslovi sekcija su fluid velicinom — ne skalaju se naglo */
+.section-title {
+  margin: 0 0 1.1rem;
+  font-size: clamp(1.55rem, 3vw, 1.95rem);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.022em;
+  line-height: 1.25;
+  max-width: 28ch;
+}
+
+.section-lead {
+  margin: 0 0 2.35rem;
+  max-width: 48ch;
+  color: var(--ink-soft);
+  font-size: 1.07rem;
+  line-height: 1.65;
+}
+
+/* svaka sekcija treba scroll-margin-top jer je header sticky,
+   inace bi header prekrivao vrh sekcije kad se skrola na anchor */
+#faze,
+#osjecaji,
+#recepti,
+#kviz,
+#tracker {
+  scroll-margin-top: 5rem;
+}
+
+
+/* ==========================================================================
+   5. HEADER I NAVIGACIJA
+   sticky header s frosted glass efektom (backdrop-filter)
+   ========================================================================== */
 
 .site-header {
   background: rgba(250, 248, 245, 0.78);
+  /* frosted glass efekt — radi u modernim browserima */
   backdrop-filter: blur(14px) saturate(1.1);
   -webkit-backdrop-filter: blur(14px) saturate(1.1);
   border-bottom: 1px solid rgba(232, 204, 212, 0.32);
@@ -219,7 +290,12 @@ main,
   box-shadow: var(--focus-ring);
 }
 
-/* Hero */
+
+/* ==========================================================================
+   6. HERO SEKCIJA
+   grid layout: lijevo tekst, desno ilustracija
+   pseudo elementi dodaju blur kugice u pozadini za dubinu
+   ========================================================================== */
 
 .hero {
   position: relative;
@@ -234,6 +310,7 @@ main,
   }
 }
 
+/* dvije blur kugice u pozadini hero sekcije — gore desno i dolje lijevo */
 .hero::before,
 .hero::after {
   content: "";
@@ -261,6 +338,7 @@ main,
   left: -10%;
 }
 
+/* na mobitelu je jedna kolona, na desktopu dvije */
 .hero-grid {
   position: relative;
   display: grid;
@@ -272,7 +350,6 @@ main,
   .hero-grid {
     grid-template-columns: 1.05fr 0.95fr;
     gap: 3.5rem;
-    align-items: center;
   }
 }
 
@@ -280,6 +357,7 @@ main,
   position: relative;
 }
 
+/* mekana blur tocka iza teksta za dodatnu dubinu */
 .hero-copy::before {
   content: "";
   position: absolute;
@@ -319,26 +397,22 @@ main,
   font-weight: 400;
 }
 
+/* ilustracija je zapravo div s Pexels slikom u pozadini
+   gradijenti ispred slike daju joj blagi sjaj */
 .hero-illustration {
   position: relative;
   min-height: clamp(240px, 32vw, 300px);
   border-radius: calc(var(--radius-lg) + 4px);
   overflow: hidden;
-  
-  /* KLJUČNA PROMJENA: Slika ide na kraj kako bi gradijenti bili suptilni "sjaj" preko nje */
-  background: 
+  background:
     radial-gradient(120% 90% at 20% 15%, rgba(255, 255, 255, 0.4) 0%, transparent 55%),
     radial-gradient(80% 70% at 85% 75%, rgba(212, 224, 212, 0.2) 0%, transparent 50%),
     linear-gradient(155deg, rgba(239, 224, 228, 0.2) 0%, rgba(234, 213, 200, 0.2) 38%, rgba(216, 228, 216, 0.2) 100%),
     url('https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1280');
-  
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  
-  /* Makni ili promijeni blend-mode ako želiš još čišću sliku */
-  background-blend-mode: normal; 
-
+  background-blend-mode: normal;
   box-shadow: var(--shadow-soft-lg), var(--shadow-inset-soft), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
   display: flex;
   align-items: center;
@@ -346,6 +420,7 @@ main,
   border: 1px solid rgba(255, 255, 255, 0.55);
 }
 
+/* dodatni svjetlosni odsjaj unutar ilustracije */
 .hero-illustration::before {
   content: "";
   position: absolute;
@@ -356,6 +431,7 @@ main,
   pointer-events: none;
 }
 
+/* bijela blur kugica gore desno unutar ilustracije */
 .hero-illustration::after {
   content: "";
   position: absolute;
@@ -369,6 +445,7 @@ main,
   pointer-events: none;
 }
 
+/* label na ilustraciji ima frosted glass efekt */
 .hero-illustration-label {
   position: relative;
   z-index: 1;
@@ -387,7 +464,11 @@ main,
   box-shadow: 0 6px 24px rgba(44, 42, 40, 0.06);
 }
 
-/* Buttons */
+
+/* ==========================================================================
+   7. GUMBI
+   .btn je bazna klasa, .btn-primary i .btn-soft su varijante
+   ========================================================================== */
 
 .btn {
   display: inline-flex;
@@ -407,12 +488,11 @@ main,
     background 0.28s var(--ease-out-soft);
 }
 
+/* zeleni gumb za glavni poziv na akciju */
 .btn-primary {
   background: linear-gradient(165deg, #c5d6c5 0%, var(--sage-deep) 48%, #a8b9a8 100%);
   color: var(--ink);
-  box-shadow:
-    var(--shadow-soft),
-    0 2px 0 rgba(255, 255, 255, 0.35) inset;
+  box-shadow: var(--shadow-soft), 0 2px 0 rgba(255, 255, 255, 0.35) inset;
 }
 
 .btn-primary:hover {
@@ -430,6 +510,7 @@ main,
   transform: translateY(0);
 }
 
+/* bijeli gumb za sekundarne akcije — koristi se na karticama recepata i speak gumbu */
 .btn-soft {
   background: linear-gradient(180deg, var(--white) 0%, #faf9f7 100%);
   color: var(--ink);
@@ -456,35 +537,18 @@ main,
   transform: translateY(0);
 }
 
-/* Sections */
-
-.section {
-  padding: 4rem 0;
+/* speak gumb je manji od ostalih btn-soft gumba pa mu overridamo width */
+#speak-btn {
+  width: auto;
+  display: inline-flex;
+  margin-top: 0.65rem;
 }
 
-@media (min-width: 768px) {
-  .section {
-    padding: 4.5rem 0;
-  }
-}
 
-.section-title {
-  margin: 0 0 1.1rem;
-  font-size: clamp(1.55rem, 3vw, 1.95rem);
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -0.022em;
-  line-height: 1.25;
-  max-width: 28ch;
-}
-
-.section-lead {
-  margin: 0 0 2.35rem;
-  max-width: 48ch;
-  color: var(--ink-soft);
-  font-size: 1.07rem;
-  line-height: 1.65;
-}
+/* ==========================================================================
+   8. FAZE SEKCIJA
+   blaga bijela pozadina da se sekcija vizualno odvoji od ostatka
+   ========================================================================== */
 
 .phases {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.28) 100%);
@@ -492,7 +556,12 @@ main,
   border-bottom: 1px solid rgba(232, 204, 212, 0.2);
 }
 
-/* Phase cards */
+
+/* ==========================================================================
+   9. KARTICE FAZA
+   tri kartice jedna pored druge na desktopu, jedna ispod druge na mobitelu
+   klik otvara panel sa savjetima
+   ========================================================================== */
 
 .phase-cards {
   display: grid;
@@ -515,12 +584,14 @@ main,
   padding: 1.85rem 1.55rem 1.9rem;
   box-shadow: var(--shadow-soft);
   border: 1px solid rgba(255, 255, 255, 0.65);
+  cursor: pointer;
   transition:
     transform 0.35s var(--ease-out-soft),
     box-shadow 0.35s var(--ease-out-soft),
     border-color 0.35s var(--ease-out-soft);
 }
 
+/* svjetlosni odsjaj koji se pojavi na hoveru */
 .phase-card::before {
   content: "";
   position: absolute;
@@ -546,6 +617,12 @@ main,
   transform: translateY(-2px) scale(1.005);
 }
 
+.phase-card:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ikona faze — mali kvadrat s ikonom simbola */
 .phase-icon {
   display: flex;
   align-items: center;
@@ -559,9 +636,7 @@ main,
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, var(--peach-whisper) 100%);
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow:
-    0 6px 16px rgba(44, 42, 40, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 16px rgba(44, 42, 40, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .phase-card-title {
@@ -579,7 +654,46 @@ main,
   color: var(--ink-soft);
 }
 
-/* Feelings */
+/* panel koji se otvori ispod kartica kad kliknes */
+.phase-expand {
+  margin-top: 1.5rem;
+  padding: 1.5rem 1.35rem;
+  background: var(--white-72);
+  backdrop-filter: blur(14px) saturate(1.05);
+  -webkit-backdrop-filter: blur(14px) saturate(1.05);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: var(--shadow-soft);
+}
+
+.phase-expand[hidden] {
+  display: none !important;
+}
+
+.phase-expand-title {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.phase-expand-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.phase-expand-list li {
+  margin-bottom: 0.45rem;
+}
+
+
+/* ==========================================================================
+   10. GUMBI OSJECAJA
+   na mobitelu su jedan ispod drugog, na tabletu 2 u redu, na desktopu 3
+   aria-pressed=true mijenja izgled aktivnog gumba
+   ========================================================================== */
 
 .feelings-section {
   padding-bottom: 4.5rem;
@@ -619,9 +733,7 @@ main,
   color: var(--ink);
   cursor: pointer;
   overflow-wrap: anywhere;
-  box-shadow:
-    var(--shadow-soft),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.85);
   transition:
     background 0.3s var(--ease-out-soft),
     border-color 0.3s var(--ease-out-soft),
@@ -645,6 +757,7 @@ main,
   transform: translateY(0);
 }
 
+/* aktivni gumb — JS postavlja aria-pressed=true kad korisnik odabere osjecaj */
 .feeling-btn[aria-pressed="true"] {
   background: linear-gradient(
     155deg,
@@ -659,20 +772,25 @@ main,
     0 1px 0 rgba(255, 255, 255, 0.65) inset;
 }
 
-/* Recommendation panel */
+
+/* ==========================================================================
+   11. PANEL PREPORUKA
+   JS ga prikaze kad korisnik odabere osjecaj
+   --enter animacija ga uvede s blagim fade-in i slide-up
+   ========================================================================== */
 
 .recommendation-panel {
   position: relative;
   margin-top: 2.65rem;
   padding: 2.15rem 1.55rem;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(250, 248, 245, 0.88) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(250, 248, 245, 0.88) 100%);
   border-radius: calc(var(--radius-lg) + 2px);
   box-shadow: var(--shadow-soft-lg);
   border: 1px solid rgba(255, 255, 255, 0.7);
   overflow: hidden;
 }
 
+/* suptilni gradijenti u kutovima panela */
 .recommendation-panel::before {
   content: "";
   position: absolute;
@@ -685,6 +803,7 @@ main,
   opacity: 0.9;
 }
 
+/* sve sto je direktno dijete panela mora biti iznad pseudo elementa */
 .recommendation-panel > * {
   position: relative;
   z-index: 1;
@@ -700,19 +819,14 @@ main,
   display: none !important;
 }
 
+/* JS dodaje ovu klasu nakon sto se panel prikaze — pokrece animaciju */
 .recommendation-panel--enter {
   animation: panelContentIn 0.55s var(--ease-out-soft) both;
 }
 
 @keyframes panelContentIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 .panel-title {
@@ -735,6 +849,7 @@ main,
   overflow-wrap: break-word;
 }
 
+/* dvije kartice jedna pored druge na sirinom ekranu */
 .panel-grid {
   position: relative;
   display: grid;
@@ -756,10 +871,12 @@ main,
   box-shadow: 0 8px 28px rgba(44, 42, 40, 0.04);
 }
 
+/* zelena kartica za preporucene namirnice */
 .panel-card--sage {
   background: linear-gradient(165deg, rgba(228, 236, 228, 0.95) 0%, rgba(212, 224, 212, 0.88) 100%);
 }
 
+/* breskva kartica za namirnice koje treba izbjegavati */
 .panel-card--peach {
   background: linear-gradient(165deg, rgba(252, 242, 235, 0.95) 0%, rgba(240, 217, 200, 0.82) 100%);
 }
@@ -774,6 +891,7 @@ main,
   opacity: 0.92;
 }
 
+/* lista bez defaultnih bullet tocaka — imam custom bullet ispod */
 .panel-list {
   margin: 0;
   padding: 0;
@@ -793,6 +911,7 @@ main,
   margin-bottom: 0;
 }
 
+/* custom bullet tocka — mala kugica s bijelim okvirom */
 .panel-list li::before {
   content: "";
   position: absolute;
@@ -805,14 +924,17 @@ main,
   box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35);
 }
 
+/* zelena tocka u zelenoj kartici */
 .panel-card--sage .panel-list li::before {
   background: rgba(90, 110, 90, 0.35);
 }
 
+/* breskva tocka u breskva kartici */
 .panel-card--peach .panel-list li::before {
   background: rgba(130, 100, 85, 0.32);
 }
 
+/* savjet za hidrataciju — istaknuta kutija s lijevim borderom */
 .panel-hydration {
   position: relative;
   margin: 1.85rem 0 0;
@@ -828,7 +950,61 @@ main,
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
-/* Recipes */
+/* loading poruka dok se recepti ucitavaju */
+.panel-loading {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: var(--radius-sm);
+  border: 1px dashed rgba(184, 201, 184, 0.45);
+}
+
+/* kad je panel zauzet (ucitava recepte), border postaje pun */
+.recommendation-panel[aria-busy="true"] .panel-loading:not([hidden]) {
+  border-style: solid;
+  border-color: rgba(184, 201, 184, 0.35);
+}
+
+/* poruka greske ako API ne odgovori */
+.panel-error {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.95rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  background: rgba(252, 242, 235, 0.85);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(232, 201, 181, 0.55);
+}
+
+/* naslov iznad kartica recepata unutar panela */
+.panel-recipes-heading {
+  position: relative;
+  z-index: 1;
+  margin: 1.75rem 0 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0.88;
+}
+
+.panel-recipes {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.25rem;
+}
+
+
+/* ==========================================================================
+   12. RECEPTI
+   .recipe-cards je grid koji se automatski siri
+   kartice unutar panela su malo manje od kartica u sekciji Recepti
+   ========================================================================== */
 
 .recipes {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.32) 100%);
@@ -836,6 +1012,7 @@ main,
   border-top: 1px solid rgba(255, 255, 255, 0.4);
 }
 
+/* na mobitelu jedna kolona, na tabletu 2, na desktopu 3 */
 .recipe-cards {
   display: grid;
   gap: 1.65rem;
@@ -873,56 +1050,44 @@ main,
   box-shadow: var(--shadow-hover);
 }
 
+/* fokus obrub kad je link unutar kartice fokusiran tipkovnicom */
 .recipe-card:focus-within {
   border-color: rgba(184, 201, 184, 0.55);
-  box-shadow:
-    var(--shadow-soft-lg),
-    0 0 0 2px rgba(184, 201, 184, 0.35);
+  box-shadow: var(--shadow-soft-lg), 0 0 0 2px rgba(184, 201, 184, 0.35);
 }
 
+/* omot za sliku recepta */
 .recipe-image {
   position: relative;
   height: clamp(168px, 22vw, 188px);
   overflow: hidden;
 }
 
+/* fallback gradijent pozadine za prvu karticu ako slika ne ucita */
 .recipe-card:nth-child(1) .recipe-image {
   background:
     radial-gradient(ellipse 80% 70% at 30% 20%, rgba(255, 255, 255, 0.55) 0%, transparent 55%),
-    repeating-linear-gradient(
-      -12deg,
-      rgba(200, 216, 190, 0.35) 0 10px,
-      rgba(230, 238, 225, 0.25) 10px 20px
-    ),
+    repeating-linear-gradient(-12deg, rgba(200, 216, 190, 0.35) 0 10px, rgba(230, 238, 225, 0.25) 10px 20px),
     linear-gradient(165deg, #e3ebe0 0%, #d4dfc8 35%, #e8dfd6 100%);
 }
 
+/* fallback za drugu karticu */
 .recipe-card:nth-child(2) .recipe-image {
   background:
     radial-gradient(circle at 70% 30%, rgba(255, 248, 240, 0.75) 0%, transparent 45%),
-    conic-gradient(
-      from 200deg at 50% 120%,
-      rgba(240, 210, 185, 0.45),
-      rgba(255, 235, 220, 0.35),
-      rgba(230, 220, 205, 0.4),
-      rgba(240, 210, 185, 0.45)
-    ),
+    conic-gradient(from 200deg at 50% 120%, rgba(240, 210, 185, 0.45), rgba(255, 235, 220, 0.35), rgba(230, 220, 205, 0.4), rgba(240, 210, 185, 0.45)),
     linear-gradient(145deg, #f3e6dc 0%, #ead5c8 50%, #e0d0c4 100%);
 }
 
+/* fallback za trecu karticu */
 .recipe-card:nth-child(3) .recipe-image {
   background:
     radial-gradient(ellipse 100% 80% at 50% 0%, rgba(255, 255, 255, 0.4) 0%, transparent 50%),
-    linear-gradient(
-      105deg,
-      rgba(220, 185, 150, 0.35) 0%,
-      rgba(235, 200, 165, 0.3) 30%,
-      rgba(210, 195, 170, 0.35) 60%,
-      rgba(200, 210, 185, 0.3) 100%
-    ),
+    linear-gradient(105deg, rgba(220, 185, 150, 0.35) 0%, rgba(235, 200, 165, 0.3) 30%, rgba(210, 195, 170, 0.35) 60%, rgba(200, 210, 185, 0.3) 100%),
     linear-gradient(180deg, #efe3d8 0%, #e5d8c8 100%);
 }
 
+/* blagi gradient overlay na dnu slike */
 .recipe-image::after {
   content: "";
   position: absolute;
@@ -931,6 +1096,15 @@ main,
   pointer-events: none;
 }
 
+/* slika unutar omota — pokriva cijeli omot */
+.recipe-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* tijelo kartice s naslovom, opisom i gumbom */
 .recipe-body {
   padding: 1.45rem 1.35rem 1.55rem;
   display: flex;
@@ -965,18 +1139,6 @@ main,
   opacity: 0.82;
 }
 
-.recipe-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.recipe-body--empty {
-  padding: 2rem 1.35rem;
-  text-align: center;
-}
-
 .recipe-desc--empty {
   margin: 0;
   max-width: 46ch;
@@ -989,46 +1151,15 @@ main,
   }
 }
 
-.panel-loading {
-  margin: 0 0 1rem;
-  padding: 0.65rem 0.85rem;
-  font-size: 1rem;
+.recipe-hint {
+  margin: 0 0 1.35rem;
+  max-width: 48ch;
+  font-size: 1.02rem;
+  line-height: 1.6;
   color: var(--ink-soft);
-  line-height: 1.55;
-  background: rgba(255, 255, 255, 0.55);
-  border-radius: var(--radius-sm);
-  border: 1px dashed rgba(184, 201, 184, 0.45);
 }
 
-.panel-error {
-  margin: 0 0 1rem;
-  padding: 0.75rem 0.95rem;
-  font-size: 1rem;
-  line-height: 1.55;
-  color: var(--ink-soft);
-  background: rgba(252, 242, 235, 0.85);
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(232, 201, 181, 0.55);
-}
-
-.panel-recipes-heading {
-  position: relative;
-  z-index: 1;
-  margin: 1.75rem 0 1rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  opacity: 0.88;
-}
-
-.panel-recipes {
-  position: relative;
-  z-index: 1;
-  margin: 0 0 0.25rem;
-}
-
+/* kartice unutar panela su malo manje jer ima manje prostora */
 .recipe-cards--panel {
   gap: 1rem;
 }
@@ -1052,492 +1183,14 @@ main,
   flex: 0 1 auto;
 }
 
-.recipe-hint {
-  margin: 0 0 1.35rem;
-  max-width: 48ch;
-  font-size: 1.02rem;
-  line-height: 1.6;
-  color: var(--ink-soft);
-}
 
-.recommendation-panel[aria-busy="true"] .panel-loading:not([hidden]) {
-  border-style: solid;
-  border-color: rgba(184, 201, 184, 0.35);
-}
+/* ==========================================================================
+   13. KVIZ
+   pitanja se prikazuju jedno po jedno, JS dinamicki renderira sadrzaj
+   ========================================================================== */
 
-#speak-btn {
-  width: auto;
-  display: inline-flex;
-  margin-top: 0.65rem;
-}
-
-#faze, #osjecaji, #recepti, #kviz, #tracker {
-  scroll-margin-top: 5rem;
-}
-.phase-card[data-phase] {
-  cursor: pointer;
-}
-
-.phase-card[data-phase]:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-}
-
-.phase-expand {
-  margin-top: 1.5rem;
-  padding: 1.5rem 1.35rem;
-  background: var(--white-72);
-  backdrop-filter: blur(14px) saturate(1.05);
-  -webkit-backdrop-filter: blur(14px) saturate(1.05);
-  border-radius: var(--radius-lg);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: var(--shadow-soft);
-}
-
-.phase-expand[hidden] {
-  display: none !important;
-}
-
-.phase-expand-title {
-  margin: 0 0 1rem;
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.phase-expand-list {
-  margin: 0;
-  padding-left: 1.25rem;
-  color: var(--ink-soft);
-  line-height: 1.6;
-}
-
-.phase-expand-list li {
-  margin-bottom: 0.45rem;
-}
-/* =========================
-   KVIZ
-========================= */
-
-.quiz-root {
-  margin-top: 2rem;
-}
-
-.quiz-q {
-  background: #fff;
-  border-radius: 24px;
-  padding: 2rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-  border: 1px solid rgba(0, 0, 0, 0.04);
-}
-
-.quiz-q-title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #2d2d2d;
-  margin-bottom: 1.5rem;
-  line-height: 1.5;
-}
-
-.quiz-options {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.quiz-option-btn {
-  width: 100%;
-  text-align: left;
-  padding: 1rem 1.2rem;
-  border-radius: 18px;
-  border: 1px solid #e7e2dd;
-  background: #fffdfb;
-  cursor: pointer;
-  font-size: 1rem;
-  transition:
-    transform 0.18s ease,
-    background 0.18s ease,
-    border-color 0.18s ease,
-    box-shadow 0.18s ease;
-}
-
-.quiz-option-btn:hover {
-  transform: translateY(-2px);
-  background: #fff7f2;
-  border-color: #f0c9b1;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
-}
-
-.quiz-option-btn:focus-visible {
-  outline: 3px solid #d9a98d;
-  outline-offset: 3px;
-}
-
-.quiz-result {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 248, 244, 1) 0%,
-    rgba(255, 255, 255, 1) 100%
-  );
-  border-radius: 24px;
-  padding: 2rem;
-  border: 1px solid rgba(217, 169, 141, 0.25);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
-}
-
-.quiz-result-text p {
-  margin-bottom: 1rem;
-  line-height: 1.8;
-  color: #4a4a4a;
-}
-
-.quiz-feedback-paragraph {
-  padding-left: 1rem;
-  border-left: 3px solid #e9c6af;
-}
-
-.quiz-again {
-  margin-top: 1rem;
-}
-
-
-/* =========================
-   TRACKER
-========================= */
-
-.tracker-root {
-  overflow-x: auto;
-  margin-top: 2rem;
-}
-
-.tracker-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 720px;
-  background: #fff;
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
-}
-
-.tracker-table thead {
-  background: #f8efe9;
-}
-
-.tracker-table th,
-.tracker-table td {
-  padding: 1rem;
-  text-align: center;
-  border-bottom: 1px solid #f0ece8;
-}
-
-.tracker-corner {
-  background: #f8efe9;
-}
-
-.tracker-habit {
-  text-align: left;
-  font-weight: 600;
-  color: #3d3d3d;
-  min-width: 240px;
-  background: #fffdfa;
-}
-
-.tracker-table td {
-  background: #fff;
-}
-
-.tracker-check-label {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-}
-
-.tracker-check-label input[type="checkbox"] {
-  width: 22px;
-  height: 22px;
-  cursor: pointer;
-  accent-color: #d9a98d;
-}
-
-.tracker-feedback {
-  margin-top: 1.5rem;
-  background: #fff7f2;
-  border: 1px solid #f1d8c8;
-  padding: 1.2rem 1.4rem;
-  border-radius: 18px;
-  line-height: 1.7;
-  color: #4a4a4a;
-}
-
-
-/* =========================
-   RECEPTI
-========================= */
-
-.recipe-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5rem;
-  margin-top: 2rem;
-}
-
-.recipe-card {
-  background: #fff;
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.recipe-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
-}
-
-.recipe-image img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  display: block;
-}
-
-.recipe-body {
-  padding: 1.4rem;
-}
-
-.recipe-title {
-  font-size: 1.15rem;
-  margin-bottom: 0.8rem;
-  color: #2f2f2f;
-}
-
-.recipe-desc {
-  color: #5a5a5a;
-  line-height: 1.7;
-  margin-bottom: 1rem;
-}
-
-.recipe-meta {
-  font-size: 0.95rem;
-  color: #8a7e75;
-  margin-bottom: 1rem;
-}
-
-.recipe-desc--empty {
-  padding: 1rem;
-  background: #fff7f2;
-  border-radius: 18px;
-}
-
-
-/* =========================
-   PANEL
-========================= */
-
-.recommendation-panel {
-  margin-top: 2rem;
-  background: #fff;
-  border-radius: 28px;
-  padding: 2rem;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
-  border: 1px solid rgba(0, 0, 0, 0.04);
-}
-
-.panel-title {
-  margin-bottom: 1rem;
-  font-size: 1.5rem;
-}
-
-.panel-support {
-  line-height: 1.8;
-  color: #4f4f4f;
-  margin-bottom: 1.5rem;
-}
-
-.panel-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5rem;
-  margin: 2rem 0;
-}
-
-.panel-card {
-  border-radius: 22px;
-  padding: 1.5rem;
-}
-
-.panel-card--sage {
-  background: #eef6ef;
-}
-
-.panel-card--peach {
-  background: #fff2ea;
-}
-
-.panel-card-title {
-  margin-bottom: 1rem;
-  font-size: 1.05rem;
-}
-
-.panel-list {
-  padding-left: 1.2rem;
-  line-height: 1.8;
-}
-
-.panel-hydration {
-  margin-top: 2rem;
-  background: #f7f7fb;
-  padding: 1.2rem 1.4rem;
-  border-radius: 18px;
-  line-height: 1.7;
-}
-
-.panel-loading,
-.panel-error {
-  margin-top: 1rem;
-  font-weight: 500;
-}
-
-.panel-error {
-  color: #b14d4d;
-}
-
-
-/* =========================
-   FEELING BUTTONS
-========================= */
-
-.feeling-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
-.feeling-btn {
-  border: none;
-  border-radius: 999px;
-  padding: 0.95rem 1.4rem;
-  background: #fff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
-  cursor: pointer;
-  font-size: 0.96rem;
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.feeling-btn:hover {
-  transform: translateY(-2px);
-  background: #fff6f0;
-}
-
-.feeling-btn[aria-pressed="true"] {
-  background: #f5d9c7;
-  box-shadow: 0 8px 22px rgba(217, 169, 141, 0.25);
-}
-
-
-/* =========================
-   PHASE EXPAND
-========================= */
-
-.phase-expand {
-  margin-top: 2rem;
-  background: #fff;
-  border-radius: 24px;
-  padding: 2rem;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
-}
-
-.phase-expand-title {
-  margin-bottom: 1rem;
-}
-
-.phase-expand-list {
-  padding-left: 1.2rem;
-  line-height: 1.9;
-}
-
-
-/* =========================
-   VIDEO
-========================= */
-
-.video-wrap {
-  position: relative;
-  width: 100%;
-  padding-bottom: 56.25%;
-  border-radius: 24px;
-  overflow: hidden;
-  margin-top: 2rem;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
-}
-
-.video-wrap iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-
-/* =========================
-   ACCESSIBILITY
-========================= */
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-}
-
-
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media (max-width: 768px) {
-  .quiz-q,
-  .quiz-result,
-  .recommendation-panel,
-  .phase-expand {
-    padding: 1.4rem;
-  }
-
-  .recipe-image img {
-    height: 200px;
-  }
-
-  .panel-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .feeling-buttons {
-    flex-direction: column;
-  }
-
-  .feeling-btn {
-    width: 100%;
-  }
-}
 .quiz-root {
   margin-top: 0.25rem;
-}
-
-.quiz-q {
-  margin-bottom: 1.75rem;
 }
 
 .quiz-q-title {
@@ -1547,6 +1200,7 @@ main,
   line-height: 1.45;
 }
 
+/* opcije odgovora — na mobitelu jedna ispod druge, na desktopu u redu */
 .quiz-options {
   display: flex;
   flex-direction: column;
@@ -1585,6 +1239,7 @@ main,
   box-shadow: var(--focus-ring);
 }
 
+/* rezultat kviza — JS mu postavlja boju pozadine ovisno o ukupnom scoreu */
 .quiz-result-text {
   margin: 0 0 1.25rem;
   max-width: 52ch;
@@ -1592,10 +1247,18 @@ main,
   color: var(--ink-soft);
 }
 
+/* gumb za ponavljanje kviza — manji od ostalih btn-soft gumba */
 .quiz-again {
   width: auto;
   display: inline-flex;
 }
+
+
+/* ==========================================================================
+   14. TRACKER
+   tablica 3 navike x 7 dana s checkboxevima
+   overflow-x: auto omogucuje horizontalni scroll na uskim ekranima
+   ========================================================================== */
 
 .tracker-root {
   overflow-x: auto;
@@ -1616,6 +1279,7 @@ main,
   border-bottom: 1px solid rgba(44, 42, 40, 0.08);
 }
 
+/* naziv navike u lijevoj koloni — poravnat lijevo */
 .tracker-habit {
   text-align: left;
   font-weight: 600;
@@ -1624,6 +1288,7 @@ main,
   max-width: 11rem;
 }
 
+/* label oko checkboxa za vecu zonu klika */
 .tracker-check-label {
   display: inline-flex;
   align-items: center;
@@ -1631,11 +1296,29 @@ main,
   cursor: pointer;
 }
 
+/* checkbox — accent-color koristi CSS varijablu za boju kvacice */
 .tracker-check-label input {
   width: 1.15rem;
   height: 1.15rem;
   accent-color: var(--sage-deep);
 }
+
+/* feedback koji se prikaze ispod tablice nakon klika na gumb */
+.tracker-feedback {
+  margin-top: 1.5rem;
+  background: #fff7f2;
+  border: 1px solid #f1d8c8;
+  padding: 1.2rem 1.4rem;
+  border-radius: 18px;
+  line-height: 1.7;
+  color: #4a4a4a;
+}
+
+
+/* ==========================================================================
+   15. VIDEO
+   aspect-ratio 16:9 i max-width drzimo video na razumnoj velicini
+   ========================================================================== */
 
 .video-wrap {
   position: relative;
@@ -1649,6 +1332,7 @@ main,
   border: 1px solid rgba(235, 227, 215, 0.75);
 }
 
+/* iframe pokriva cijeli omot */
 .video-wrap iframe {
   position: absolute;
   inset: 0;
@@ -1657,7 +1341,12 @@ main,
   border: 0;
 }
 
-/* Footer */
+
+/* ==========================================================================
+   16. FOOTER
+   tamna pozadina, centriran tekst
+   env(safe-area-inset-bottom) je za iPhone home indicator
+   ========================================================================== */
 
 .site-footer {
   padding: 2.85rem 0 max(3.25rem, calc(env(safe-area-inset-bottom) + 2rem));
@@ -1691,8 +1380,50 @@ main,
   font-weight: 600;
 }
 
-/* Glass / blur: solid fallbacks when backdrop-filter is unavailable */
 
+/* ==========================================================================
+   17. RESPONZIVNOST I MOTION
+
+   prefers-reduced-motion: korisnici koji su osjetljivi na animacije
+   (npr. vestibularni poremecaji) dobivaju verziju bez animacija
+
+   @supports: fallback za browsere koji ne podrzavaju backdrop-filter
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .recommendation-panel--enter {
+    animation: none !important;
+  }
+}
+
+/* na uskim ekranima smanjim padding kutija i slozim panel-grid u jednu kolonu */
+@media (max-width: 768px) {
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feeling-buttons {
+    flex-direction: column;
+  }
+
+  .feeling-btn {
+    width: 100%;
+  }
+}
+
+/* fallback za browsere bez backdrop-filter — dajemo neprozirnu pozadinu */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .site-header {
     background: rgba(250, 248, 245, 0.96);

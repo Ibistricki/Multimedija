@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="hr">
 
@@ -5,31 +6,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  <!-- opis stranice koji se prikaze u Google rezultatima -->
   <meta name="description" content="Prehrana i podrška tijekom liječenja raka dojke." />
 
   <title>Prehrana i podrška</title>
 
+  <!-- glavni CSS file -->
   <link rel="stylesheet" href="style.css" />
 
+  <!-- preconnect ubrzava ucitavanje Google Fonts fonta -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
+  <!-- ucitavam DM Sans font koji koristim kroz cijelu stranicu -->
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
 </head>
 
 <body>
 
+  <!-- skip link je skriven ali se prikaze kad korisnik pritisne Tab,
+       omogucuje korisnicima tipkovnice i ekranskih citaca da preskoce header -->
   <a class="skip-link" href="#main">
     Preskoči na sadržaj
   </a>
 
+  <!-- header je sticky, ostaje na vrhu dok korisnik scrolla -->
   <header class="site-header">
     <div class="wrap header-inner">
 
+      <!-- naziv aplikacije u gornjem lijevom kutu -->
       <p class="logo-text">
         Prehrana · podrška
       </p>
 
+      <!-- navigacija s anchorima na svaku sekciju stranice -->
       <nav class="nav">
         <ul class="nav-list">
           <li><a href="#faze">Faze</a></li>
@@ -42,16 +52,18 @@
     </div>
   </header>
 
+  <!-- main je cilj skip linka odozgora -->
   <main id="main">
 
-    <!-- HERO -->
-
+    <!-- HERO — prva sekcija koja se vidi kad stranica ucita,
+         s naslovom, podnaslovom i gumbom koji vodi na osjećaje -->
     <section class="hero">
 
       <div class="wrap hero-grid">
 
         <div class="hero-copy">
 
+          <!-- glavni naslov stranice, jedini h1 na stranici -->
           <h1 class="hero-title">
             Prehrana i podrška tijekom liječenja raka dojke
           </h1>
@@ -60,12 +72,14 @@
             Male promjene i nježni koraci mogu pomoći tijekom dana.
           </p>
 
+          <!-- gumb koji scrolla na sekciju s osjećajima -->
           <a href="#osjecaji" class="btn btn-primary">
             Kako se danas osjećate?
           </a>
 
         </div>
 
+        <!-- placeholder za ilustraciju, CSS postavlja sliku u pozadinu -->
         <div class="hero-illustration">
           <span class="hero-illustration-label">
             Briga u svakom zalogaju
@@ -74,8 +88,8 @@
 
     </section>
 
-    <!-- FAZE -->
-
+    <!-- FAZE — tri kartice koje korisnik moze kliknuti da vidi savjete za tu fazu
+         JS ucita savjete iz phaseTips objekta i prikaze ih u phase-expand panelu -->
     <section id="faze" class="section phases">
 
       <div class="wrap">
@@ -88,8 +102,11 @@
           Svaka faza nosi drugačije potrebe.
         </p>
 
+        <!-- svaka kartica ima data-phase atribut koji JS koristi da zna
+             koji blok savjeta treba prikazati -->
         <div class="phase-cards">
 
+          <!-- kartica za fazu prevencije -->
           <article class="phase-card" data-phase="prevention" tabindex="0">
             <div class="phase-icon">◇</div>
 
@@ -102,6 +119,7 @@
             </p>
           </article>
 
+          <!-- kartica za fazu aktivnog lijecenja -->
           <article class="phase-card" data-phase="during" tabindex="0">
             <div class="phase-icon">◈</div>
 
@@ -114,6 +132,7 @@
             </p>
           </article>
 
+          <!-- kartica za fazu oporavka -->
           <article class="phase-card" data-phase="recovery" tabindex="0">
             <div class="phase-icon">○</div>
 
@@ -128,10 +147,14 @@
 
         </div>
 
+        <!-- ovaj panel je skriven na pocetku, JS ga prikaze i napuni
+             kad korisnik klikne na neku od kartica faze -->
         <div id="phase-expand" class="phase-expand" hidden>
 
+          <!-- naslov faze, JS ga postavlja dinamicki -->
           <h3 id="phase-expand-title" class="phase-expand-title"></h3>
 
+          <!-- lista savjeta za odabranu fazu, JS je puni dinamicki -->
           <ul id="phase-expand-list" class="phase-expand-list"></ul>
 
         </div>
@@ -140,8 +163,8 @@
 
     </section>
 
-    <!-- OSJEĆAJI -->
-
+    <!-- OSJEĆAJI — korisnik odabere kako se osjeća i dobiva personalizirane
+         prehrambene prijedloge i recepte s API-ja -->
     <section id="osjecaji" class="section feelings-section">
 
       <div class="wrap">
@@ -154,6 +177,9 @@
           Odaberite osjećaj za nježne prijedloge prehrane.
         </p>
 
+        <!-- skupina gumba za odabir osjećaja,
+             svaki gumb ima data-feeling atribut koji JS koristi
+             da zna koji sadrzaj treba prikazati u panelu -->
         <div class="feeling-buttons">
 
           <button type="button" class="feeling-btn" data-feeling="nausea">
@@ -178,28 +204,34 @@
 
         </div>
 
-        <!-- PANEL -->
-
+        <!-- PANEL — skriven je na pocetku, JS ga prikaze kad korisnik
+             odabere osjećaj i napuni ga sadrzajem iz recommendationsMap objekta -->
         <div id="recommendation-panel" class="recommendation-panel" hidden>
 
           <h3 id="panel-title" class="panel-title">
             Prijedlozi za danas
           </h3>
 
+          <!-- uvodni tekst podrske, JS ga puni iz support polja -->
           <p id="panel-support" class="panel-support"></p>
 
+          <!-- gumb koji poziva Web Speech API da naglas procita support tekst i hidrataciju -->
           <button id="speak-btn" class="btn btn-soft" type="button">
             🔊 Poslušaj
           </button>
 
+          <!-- prikaze se dok se recepti ucitavaju s API-ja, JS ga skriva kad recepti stignu -->
           <p id="panel-loading" class="panel-loading" hidden>
             Učitavanje...
           </p>
 
+          <!-- prikaze se ako API poziv ne uspije -->
           <p id="panel-error" class="panel-error" hidden></p>
 
+          <!-- dvije kartice jedna pored druge — preporuceno i sto izbjegavati -->
           <div class="panel-grid">
 
+            <!-- zelena kartica s preporucenim namirnicama, JS puni listu -->
             <div class="panel-card panel-card--sage">
 
               <h4 class="panel-card-title">
@@ -210,6 +242,7 @@
 
             </div>
 
+            <!-- breskva kartica s namirnicama koje treba izbjegavati, JS puni listu -->
             <div class="panel-card panel-card--peach">
 
               <h4 class="panel-card-title">
@@ -226,8 +259,10 @@
             Recepti
           </h4>
 
+          <!-- container u koji JS renderira kartice recepata dohvacenih s API-ja -->
           <div id="panel-recipes" class="recipe-cards"></div>
 
+          <!-- savjet za hidrataciju, JS ga puni iz hydration polja -->
           <p id="panel-hydration" class="panel-hydration"></p>
 
         </div>
@@ -236,8 +271,8 @@
 
     </section>
 
-    <!-- RECEPTI -->
-
+    <!-- RECEPTI — samostalna sekcija s 6 zdravih recepata koji se ucitaju
+         odmah kad stranica ucita, bez veze s odabranim osjećajem -->
     <section id="recepti" class="section recipes">
 
       <div class="wrap">
@@ -250,18 +285,20 @@
           Recepti će se prikazati nakon odabira osjećaja.
         </p>
 
+        <!-- ova poruka se sakrije cim JS ucita recepte -->
         <p id="recipe-hint" class="recipe-hint">
           Odaberite osjećaj iznad.
         </p>
 
+        <!-- container u koji JS renderira 6 zdravih recepata pri ucitavanju stranice -->
         <div id="recipe-cards" class="recipe-cards"></div>
 
       </div>
 
     </section>
 
-    <!-- KVIZ -->
-
+    <!-- KVIZ — 6 pitanja o navikama, jedno po jedno,
+         na kraju prikaze konkretne savjete samo za lose odgovore -->
     <section id="kviz" class="section">
 
       <div class="wrap">
@@ -274,14 +311,15 @@
           Nježan pregled prehrane i hidracije.
         </p>
 
+        <!-- prazan div u koji JS renderira cijeli kviz dinamicki -->
         <div id="quiz-root" class="quiz-root"></div>
 
       </div>
 
     </section>
 
-    <!-- TRACKER -->
-
+    <!-- TRACKER — tablica 3 navike x 7 dana s checkboxevima,
+         stanje se sprema u localStorage pa ostaje i kad zatvori browser -->
     <section id="tracker" class="section">
 
       <div class="wrap">
@@ -294,20 +332,23 @@
           Označite male korake koji su vam uspjeli.
         </p>
 
+        <!-- prazan div u koji JS renderira tablicu s checkboxevima -->
         <div id="tracker-root" class="tracker-root"></div>
 
+        <!-- klik na ovaj gumb pokrece analizu oznacenih dana i prikaz savjeta -->
         <button id="tracker-feedback-btn" class="btn btn-soft" type="button">
           Pogledaj moj tjedan
         </button>
 
+        <!-- skriven na pocetku, JS ga prikaze i napuni savjetima nakon klika na gumb -->
         <p id="tracker-feedback" class="tracker-feedback" hidden></p>
 
       </div>
 
     </section>
 
-    <!-- VIDEO -->
-
+    <!-- VIDEO — YouTube embed s edukativnim videom o prehrani,
+         ucitava se lazy da ne usporava pocetno ucitavanje stranice -->
     <section class="section">
 
       <div class="wrap">
@@ -320,6 +361,7 @@
           Kratak video sa smjernicama.
         </p>
 
+        <!-- responsive omot koji drzi 16:9 omjer bez obzira na sirinu ekrana -->
         <div class="video-wrap">
           <iframe src="https://www.youtube.com/embed/OImlGPlywQs" title="Savjeti o prehrani" loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -333,8 +375,7 @@
 
   </main>
 
-  <!-- FOOTER -->
-
+  <!-- footer s porukom podrske i kontakt podacima udruge -->
   <footer class="site-footer">
 
     <div class="wrap footer-inner">
@@ -352,8 +393,10 @@
 
   </footer>
 
+  <!-- defer znaci da se JS ucita tek nakon sto se cijeli HTML parsira -->
   <script src="script.js" defer></script>
 
 </body>
 
 </html>
+```
